@@ -25,6 +25,7 @@ import com.vicente.componentkit.ui.components.KitCard
 import com.vicente.componentkit.ui.components.KitTextField
 import com.vicente.componentkit.ui.components.Status
 import com.vicente.componentkit.ui.components.StatusChip
+import com.vicente.componentkit.ui.components.KitSearchBar
 
 @Composable
 fun ComponentShowcaseScreen(
@@ -33,6 +34,7 @@ fun ComponentShowcaseScreen(
     modifier: Modifier = Modifier
 ) {
     var name by rememberSaveable { mutableStateOf("") }
+    var query by rememberSaveable { mutableStateOf("") }
     var expanded by rememberSaveable { mutableStateOf(false) }
     var status by rememberSaveable { mutableStateOf(Status.Pending) }
     val dynamicSupported = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -60,6 +62,7 @@ fun ComponentShowcaseScreen(
                 label = "Your name",
                 errorMessage = if (name.length > 20) "Maximum 20 characters" else null
             )
+            KitSearchBar(value = query, onValueChange = { query = it })
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 KitButton("Next status", onClick = {
                     status = Status.entries[(status.ordinal + 1) % Status.entries.size]
